@@ -1,10 +1,16 @@
+import { getPassages } from "../lib/prim.js";
+
 export default async function handler(req, res) {
-  const { station } = req.query;
+  const { station, ligne } = req.query;
 
   if (!station) {
     return res.status(400).json({ error: "Paramètre station manquant" });
   }
 
-  // TODO : appeler l'API PRIM avec process.env.PRIM_API_KEY
-  return res.status(200).json({ station, passages: [] });
+  try {
+    const passages = await getPassages(station, ligne);
+    return res.status(200).json({ station, passages });
+  } catch (err) {
+    return res.status(502).json({ error: "Données indisponibles", passages: [] });
+  }
 }
