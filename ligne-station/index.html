@@ -1,0 +1,32 @@
+!DOCTYPE html>
+
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Écran quai — prochains passages</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<main class="ecran">
+  <header class="entete">
+    <div class="ligne-badge" id="ligne-badge">4</div>
+    <div class="entete-texte">
+      <h1 id="station-nom">Station</h1>
+      <p class="direction">Direction <span id="direction-nom">…</span></p>
+    </div>
+    <div class="horloge" id="horloge">--:--</div>
+  </header>
+  <div class="perturbation" id="perturbation" hidden></div>
+  <section class="passages" id="passages" aria-live="polite">
+    <p class="etat">Chargement des prochains passages…</p>
+  </section>
+  <footer class="pied">
+    <span id="maj">Mise à jour : —</span>
+    <span>Projet étudiant HETIC, non affilié à la RATP ni à Île-de-France Mobilités</span>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

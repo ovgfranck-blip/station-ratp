@@ -1,0 +1,60 @@
+body { margin: 0; font-family: "Source Sans 3", Arial, sans-serif; }
+
+.ecran {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  gap: 20px;
+  box-sizing: border-box;
+}
+
+.entete {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border-bottom: 6px solid #a0006e;
+  padding-bottom: 16px;
+}
+
+.ligne-badge {
+  background: #a0006e;
+  color: white;
+  font-size: 48px;
+  font-weight: bold;
+  width: 76px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.entete-texte { flex: 1; }
+.entete h1 { margin: 0; font-size: 44px; }
+.direction { margin: 0; font-size: 28px; }
+.horloge { font-size: 40px; font-weight: bold; }
+
+.perturbation {
+  background: #b3261e;
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+  padding: 14px 18px;
+  border-radius: 8px;
+}
+
+.passages { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+
+.passage {
+  display: flex;
+  justify-content: space-between;
+  padding: 18px 0;
+  border-bottom: 2px solid #ddd;
+}
+
+.destination { font-size: 38px; }
+.attente { font-size: 48px; font-weight: bold; }
+.etat { font-size: 30px; text-align: center; }
+
+.pied { display: flex; justify-content: space-between; font-size: 15px; color: #07550b; }
