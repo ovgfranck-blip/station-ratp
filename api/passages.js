@@ -1,16 +1,26 @@
-import { getPassages } from "../lib/prim.js";
+import { DIRECTIONS, getPassagesStation, trouverStation } from "../lib/station.js";
 
 export default async function handler(req, res) {
-  const { station, ligne } = req.query;
+  const { station: slug, direction = "A" } = req.query;
+  const sens = String(direction).toUpperCase();
 
-  if (!station) {
+  if (!slug) {
     return res.status(400).json({ error: "Paramètre station manquant" });
+  }
+  if (!DIRECTIONS[sens]) {
+    return res.status(400).json({ error: "direction doit valoir A ou B" });
+  }
+
+  const station = trouverStation(slug);
+  if (!station) {
+    return res.status(404).json({ error: "Station inconnue sur la ligne 4" });
   }
 
   try {
-    const passages = await getPassages(station, ligne);
-    return res.status(200).json({ station, passages });
+    const donnees = await getPassagesStation(station, sens);
+    res.setHeader("Cache-Control", "s-maxage=15, stale-while-revalidate=30");
+    return res.status(200).json(donnees);
   } catch (err) {
-    return res.status(502).json({ error: "Données indisponibles", passages: [] });
+    return res.status(502).json({ error: "Données indisponibles" });
   }
 }
