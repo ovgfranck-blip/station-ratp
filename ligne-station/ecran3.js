@@ -1,13 +1,34 @@
-// Stations à venir dans le sens choisi.
-if (station) {
-  const trajet = direction === "A" ? stations.slice(0, index + 1).reverse() : stations.slice(index);
-  for (const arret of trajet.slice(0, 3)) {
-    const casePlan = document.createElement("a");
-    casePlan.href = lien(3, arret, direction);
-    const position = arret === station ? "Vous êtes ici" : "";
-    const fin = arret === trajet.at(-1) ? "Terminus" : "";
-    casePlan.innerHTML = "<small>" + [position, fin].filter(Boolean).join(" • ") +
-      "</small><h2>" + arret.nom + "</h2><i></i><div>" + pastilles(arret.rail) + "</div>";
-    parId("plan").append(casePlan);
-  }
+
+/* =========================================
+   1. HORLOGE
+========================================= */
+
+// Cette fonction affiche l'heure actuelle
+
+function actualiserHorloge() {
+
+    // On récupère l'heure actuelle
+    const maintenant = new Date();
+
+    // On récupère les heures et les minutes
+    const heures = maintenant.getHours();
+    const minutes = maintenant.getMinutes();
+
+    // On ajoute un zéro si le nombre est inférieur à 10
+    const heuresFormatees = String(heures).padStart(2, "0");
+    const minutesFormatees = String(minutes).padStart(2, "0");
+
+    // On construit l'heure à afficher
+    const heureActuelle = heuresFormatees + ":" + minutesFormatees;
+
+    // On affiche l'heure dans le HTML
+    document.getElementById("horloge").textContent = heureActuelle;
 }
+
+
+// On affiche l'heure dès l'ouverture de la page
+actualiserHorloge();
+
+
+// On actualise l'heure toutes les secondes
+setInterval(actualiserHorloge, 1000);
