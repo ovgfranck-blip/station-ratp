@@ -1,0 +1,458 @@
+
+/* =========================================
+   1. REGLAGES GENERAUX
+========================================= */
+
+/* Police Parisine déjà présente dans ton dossier */
+
+@font-face {
+    font-family: "Parisine";
+    src: url("../font/Parisine-Regular.otf");
+}
+
+@font-face {
+    font-family: "Parisine";
+    src: url("../font/Parisine-Bold.otf");
+    font-weight: bold;
+}
+
+body {
+    font-family: "Parisine", Arial, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    font-family: "Parisine", Arial, sans-serif;
+    background-color: white;
+    color: black;
+    overflow-x: hidden;
+}
+
+
+/* =========================================
+   2. PARTIE HAUTE BLEUE
+========================================= */
+
+.partie-haute {
+    width: 100%;
+    height: 69vh;
+    min-height: 490px;
+    background-color: #1d4385;
+}
+
+
+/* =========================================
+   3. EN-TETE
+========================================= */
+
+.entete {
+    width: 100%;
+    height: 20.3vh;
+    min-height: 130px;
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    background-color: #1d4385;
+}
+
+/* Bandeau blanc avec le logo et le nom de station */
+
+.identite {
+    width: 77.2%;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    gap: 1.2vw;
+
+    padding: 0 3vw;
+
+    background-color: white;
+
+    border-bottom-right-radius: 20px;
+}
+
+/* Logo du métro */
+
+.logo-metro {
+    width: clamp(65px, 8vw, 110px);
+    height: clamp(65px, 8vw, 110px);
+
+    border: 6px solid #164b9b;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #164b9b;
+    font-size: clamp(45px, 5.5vw, 75px);
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+/* Numéro de la ligne */
+
+.badge-ligne {
+    width: clamp(65px, 8vw, 110px);
+    height: clamp(65px, 8vw, 110px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #b34c9c;
+    color: white;
+
+    border-radius: 50%;
+
+    font-size: clamp(45px, 5.5vw, 75px);
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+/* Nom de la station */
+
+.identite h1 {
+    color: #164b9b;
+    font-size: clamp(25px, 4.8vw, 65px);
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* Horloge */
+
+.horloge {
+    flex: 1;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: white;
+    font-size: clamp(35px, 5.5vw, 75px);
+    font-weight: bold;
+}
+
+
+/* =========================================
+   4. ZONE DES SORTIES
+========================================= */
+
+.zone-sorties {
+    height: calc(69vh - 20.3vh);
+
+    padding: 3vh 3.3vw;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+/* Titre Sortie et flèche */
+
+.titre-sortie {
+    display: flex;
+    align-items: center;
+    gap: 1.5vw;
+
+    margin-bottom: 3.5vh;
+
+    color: white;
+}
+
+.titre-sortie h2 {
+    font-size: clamp(42px, 5.5vw, 75px);
+    font-weight: bold;
+}
+
+.fleche {
+    font-size: clamp(55px, 7vw, 95px);
+    line-height: 1;
+    font-weight: bold;
+}
+
+/* Liste des quatre sorties */
+
+.liste-sorties {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(2, auto);
+
+    column-gap: 3vw;
+    row-gap: 2.5vh;
+}
+
+/* Une sortie */
+
+.sortie {
+    display: flex;
+    align-items: center;
+    gap: 2vw;
+
+    min-width: 0;
+}
+
+/* Numéro encadré */
+
+.numero-sortie {
+    width: clamp(45px, 5.2vw, 65px);
+    height: clamp(55px, 7vw, 75px);
+
+    border: 2px solid white;
+    border-radius: 7px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: white;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: bold;
+
+    flex-shrink: 0;
+}
+
+/* Nom de la rue */
+
+.sortie p {
+    color: white;
+    font-size: clamp(17px, 2.8vw, 37px);
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   5. ZONE DES CORRESPONDANCES BUS
+========================================= */
+
+.zone-bus {
+    width: 100%;
+    min-height: 31vh;
+
+    padding: 2.5vh 5.2vw;
+
+    background-color: white;
+}
+
+/* Titre des correspondances */
+
+.zone-bus h2 {
+    font-size: clamp(30px, 4.2vw, 55px);
+    font-weight: bold;
+
+    margin-bottom: 2.5vh;
+}
+
+/* Les six bus sur une seule ligne */
+
+.liste-bus {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1.2vw;
+}
+
+/* Style commun des bus */
+
+.bus {
+    width: 100%;
+    height: 11.5vh;
+    min-height: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 13px;
+
+    font-size: clamp(35px, 6.5vw, 85px);
+    font-weight: bold;
+}
+
+/* Couleurs des lignes de bus */
+
+.bus-21 {
+    background-color: #78c69c;
+    color: black;
+}
+
+.bus-38 {
+    background-color: #0876b9;
+    color: white;
+}
+
+.bus-47 {
+    background-color: #ed9db6;
+    color: black;
+}
+
+.bus-58 {
+    background-color: #008c62;
+    color: white;
+}
+
+.bus-70 {
+    background-color: #f3944b;
+    color: black;
+}
+
+.bus-96 {
+    background-color: #e2b63e;
+    color: black;
+}
+
+
+/* =========================================
+   6. RESPONSIVE : TABLETTES
+========================================= */
+
+@media (max-width: 900px) {
+
+    .identite {
+        width: 78%;
+        padding: 0 2vw;
+        gap: 1vw;
+    }
+
+    .identite h1 {
+        font-size: clamp(23px, 4vw, 38px);
+    }
+
+    .logo-metro,
+    .badge-ligne {
+        width: 65px;
+        height: 65px;
+        font-size: 45px;
+        border-width: 4px;
+    }
+
+    .sortie p {
+        font-size: clamp(15px, 2.3vw, 22px);
+        white-space: normal;
+    }
+
+    .numero-sortie {
+        width: 48px;
+        height: 55px;
+        font-size: 30px;
+    }
+
+    .bus {
+        font-size: clamp(30px, 5.5vw, 55px);
+    }
+}
+
+
+/* =========================================
+   7. RESPONSIVE : TELEPHONES
+========================================= */
+
+@media (max-width: 600px) {
+
+    .partie-haute {
+        height: auto;
+        min-height: 0;
+    }
+
+    .entete {
+        height: auto;
+        min-height: 95px;
+        align-items: stretch;
+    }
+
+    .identite {
+        width: 78%;
+        min-height: 95px;
+        padding: 10px;
+        gap: 7px;
+    }
+
+    .logo-metro,
+    .badge-ligne {
+        width: 48px;
+        height: 48px;
+        font-size: 32px;
+        border-width: 3px;
+    }
+
+    .identite h1 {
+        font-size: clamp(16px, 4vw, 23px);
+        white-space: normal;
+    }
+
+    .horloge {
+        font-size: 22px;
+        padding: 5px;
+    }
+
+    .zone-sorties {
+        height: auto;
+        padding: 25px 18px 35px;
+    }
+
+    .titre-sortie {
+        margin-bottom: 25px;
+    }
+
+    .titre-sortie h2 {
+        font-size: 42px;
+    }
+
+    .fleche {
+        font-size: 55px;
+    }
+
+    .liste-sorties {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .sortie {
+        gap: 15px;
+    }
+
+    .sortie p {
+        font-size: 19px;
+    }
+
+    .numero-sortie {
+        width: 45px;
+        height: 48px;
+        font-size: 27px;
+    }
+
+    .zone-bus {
+        padding: 25px 18px;
+    }
+
+    .zone-bus h2 {
+        font-size: 29px;
+        margin-bottom: 20px;
+    }
+
+    .liste-bus {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+    }
+
+    .bus {
+        height: 70px;
+        min-height: 0;
+        font-size: 42px;
+    }
+}

@@ -1,0 +1,512 @@
+
+/* =========================================
+   1. POLICES PARISINE
+========================================= */
+
+@font-face {
+    font-family: "Parisine";
+    src: url("../font/Parisine-Regular.otf");
+}
+
+@font-face {
+    font-family: "Parisine";
+    src: url("../font/Parisine-Bold.otf");
+    font-weight: bold;
+}
+
+body {
+    font-family: "Parisine", Arial, sans-serif;
+}
+
+/* =========================================
+   2. REGLAGES GENERAUX
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    font-family: "Parisine", Arial, sans-serif;
+    background: white;
+    color: black;
+    overflow: hidden;
+}
+
+.ecran {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+
+    display: grid;
+    grid-template-rows: 20% 24% 56%;
+
+    overflow: hidden;
+    background: white;
+
+    container-type: inline-size;
+}
+
+
+/* =========================================
+   3. EN-TETE
+========================================= */
+
+.entete {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    align-items: stretch;
+
+    background: black;
+}
+
+/* Partie blanche */
+
+.identite {
+    width: 77.2%;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+
+    gap: clamp(8px, 1cqw, 15px);
+    padding: 0 2.5%;
+
+    background: white;
+    border-bottom-right-radius: 12px;
+}
+
+/* Logo M */
+
+.logo-metro {
+    width: clamp(48px, 6.1cqw, 90px);
+    height: clamp(48px, 6.1cqw, 90px);
+
+    flex-shrink: 0;
+
+    border: 5px solid #164b9b;
+    border-radius: 50%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: #164b9b;
+    font-size: clamp(36px, 4.4cqw, 65px);
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* Badge rose ligne 4 */
+
+.badge-ligne {
+    width: clamp(48px, 6.1cqw, 90px);
+    height: clamp(48px, 6.1cqw, 90px);
+
+    flex-shrink: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #b34c9c;
+    color: white;
+
+    border-radius: 50%;
+
+    font-size: clamp(38px, 4.7cqw, 70px);
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* Nom de la station */
+
+.nom-station {
+    color: #164b9b;
+
+    font-size: clamp(24px, 4.2cqw, 62px);
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+/* Horloge */
+
+.horloge {
+    width: 22.8%;
+    height: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: black;
+    color: #ffcc00;
+
+    font-size: clamp(30px, 4.5cqw, 66px);
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   4. BANDEAU DESTINATION
+========================================= */
+
+.destination {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 2%;
+
+    background: black;
+    color: white;
+
+    text-align: center;
+}
+
+.destination h2 {
+    font-size: clamp(38px, 6.2cqw, 92px);
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   5. ZONE DU PLAN DE LIGNE
+========================================= */
+
+.plan-ligne {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    background: white;
+}
+
+
+/* =========================================
+   6. LIGNE VIOLETTE
+========================================= */
+
+/* Trait pointillé à gauche */
+
+.trait-pointille {
+    position: absolute;
+
+    top: 42%;
+    left: 3.4%;
+
+    width: 14.5%;
+
+    border-top: clamp(4px, 0.55cqw, 8px) dashed #b34c9c;
+}
+
+/* Trait principal au milieu des stations */
+
+.trait-ligne {
+    position: absolute;
+
+    top: 42%;
+    left: 17.5%;
+
+    width: 79.5%;
+    height: clamp(5px, 0.55cqw, 8px);
+
+    background: #b34c9c;
+    border-radius: 20px;
+}
+
+
+/* =========================================
+   7. STATIONS
+========================================= */
+
+.station {
+    position: absolute;
+    top: 23%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    transform: translateX(-50%);
+}
+
+/* Position des stations */
+
+.station-cite {
+    left: 20.2%;
+}
+
+.station-chatelet {
+    left: 50%;
+}
+
+.station-halles {
+    left: 80%;
+}
+
+/* Nom des stations */
+
+.nom-ligne {
+    margin-bottom: 5px;
+
+    color: #164b9b;
+
+    font-size: clamp(23px, 3.1cqw, 46px);
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+/* Cercles des stations */
+
+.cercle {
+    width: clamp(44px, 4.8cqw, 72px);
+    height: clamp(44px, 4.8cqw, 72px);
+
+    flex-shrink: 0;
+
+    border: clamp(5px, 0.48cqw, 7px) solid #b34c9c;
+    border-radius: 50%;
+
+    background: white;
+}
+
+/* Station Cité sélectionnée */
+
+.station-active {
+    background: #b34c9c;
+    box-shadow: inset 0 0 0 5px white;
+}
+
+
+/* =========================================
+   8. TRAITS DES CORRESPONDANCES
+========================================= */
+
+.trait-correspondance {
+    width: 3px;
+    height: clamp(18px, 2.5cqw, 36px);
+
+    background: #b34c9c;
+}
+
+
+/* =========================================
+   9. CORRESPONDANCES RER
+========================================= */
+
+.correspondances {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: clamp(8px, 1.1cqw, 16px);
+}
+
+/* Lettres A, B et C */
+
+.lettres {
+    display: flex;
+    justify-content: center;
+
+    gap: clamp(5px, 0.7cqw, 11px);
+}
+
+/* Badges RER */
+
+.metro {
+    width: clamp(30px, 3.5cqw, 52px);
+    height: clamp(30px, 3.5cqw, 52px);
+
+    border-radius: 10px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: clamp(21px, 2.8cqw, 42px);
+    font-weight: 700;
+}
+
+.metro-a {
+    background: #ed2437;
+    color: white;
+}
+
+.metro-b {
+    background: #348fc8;
+    color: white;
+}
+
+.metro-c {
+    background: #f5ca00;
+    color: black;
+}
+
+
+/* =========================================
+   10. CORRESPONDANCES METRO
+========================================= */
+
+.lignes {
+    display: flex;
+    justify-content: center;
+
+    gap: clamp(4px, 0.55cqw, 9px);
+}
+
+/* Cercles des lignes */
+
+.numero {
+    width: clamp(32px, 3.5cqw, 52px);
+    height: clamp(32px, 3.5cqw, 52px);
+
+    border-radius: 50%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: clamp(20px, 2.6cqw, 39px);
+    font-weight: 700;
+}
+
+/* Couleurs des lignes */
+
+.numero-1 {
+    background: #f2c500;
+    color: black;
+}
+
+.numero-4 {
+    background: #b34c9c;
+    color: white;
+}
+
+.numero-7 {
+    background: #e98ba9;
+    color: black;
+}
+
+.numero-11 {
+    background: #80603d;
+    color: white;
+}
+
+.numero-14 {
+    background: #63318d;
+    color: white;
+}
+
+
+/* =========================================
+   11. RESPONSIVE TABLETTES
+========================================= */
+
+@media screen and (max-width: 900px) {
+
+    .identite {
+        padding: 0 1.5%;
+        gap: 0.7%;
+    }
+
+    .nom-station {
+        font-size: clamp(20px, 4cqw, 38px);
+    }
+
+    .destination h2 {
+        font-size: clamp(32px, 5.8cqw, 58px);
+    }
+
+    .station {
+        top: 23%;
+    }
+}
+
+
+/* =========================================
+   12. RESPONSIVE TELEPHONES
+========================================= */
+
+@media screen and (max-width: 600px) {
+
+    .ecran {
+        grid-template-rows: 18% 22% 60%;
+    }
+
+    .identite {
+        width: 76%;
+        padding: 0 1%;
+        gap: 1%;
+    }
+
+    .horloge {
+        width: 24%;
+        font-size: clamp(18px, 4cqw, 28px);
+    }
+
+    .nom-station {
+        font-size: clamp(14px, 3.6cqw, 24px);
+    }
+
+    .logo-metro,
+    .badge-ligne {
+        width: clamp(32px, 7cqw, 48px);
+        height: clamp(32px, 7cqw, 48px);
+    }
+
+    .logo-metro {
+        border-width: 3px;
+        font-size: clamp(24px, 5cqw, 35px);
+    }
+
+    .badge-ligne {
+        font-size: clamp(25px, 5.5cqw, 38px);
+    }
+
+    .destination h2 {
+        font-size: clamp(24px, 5.5cqw, 38px);
+    }
+
+    .nom-ligne {
+        font-size: clamp(15px, 3cqw, 22px);
+    }
+
+    .cercle {
+        width: clamp(30px, 4.5cqw, 42px);
+        height: clamp(30px, 4.5cqw, 42px);
+        border-width: 4px;
+    }
+
+    .metro {
+        width: clamp(22px, 3.2cqw, 30px);
+        height: clamp(22px, 3.2cqw, 30px);
+        font-size: clamp(15px, 2.4cqw, 22px);
+    }
+
+    .numero {
+        width: clamp(23px, 3.2cqw, 31px);
+        height: clamp(23px, 3.2cqw, 31px);
+        font-size: clamp(14px, 2.3cqw, 21px);
+    }
+}

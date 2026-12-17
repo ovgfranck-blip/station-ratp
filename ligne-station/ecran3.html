@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RATP - Ligne 4</title>
+
+    <link rel="stylesheet" href="ecran3.css">
+</head>
+
+<body>
+
+    <!-- ECRAN PRINCIPAL -->
+    <div class="ecran">
+
+        <!-- EN-TETE -->
+        <header class="entete">
+
+            <!-- Identite de la station -->
+            <div class="identite">
+
+                <div class="logo-metro">M</div>
+
+                <div class="badge-ligne">4</div>
+
+                <h1 class="nom-station">
+                    Bagneux Lucie Aubrac
+                </h1>
+
+            </div>
+
+            <!-- Horloge -->
+            <div class="horloge" id="horloge">
+                17:15
+            </div>
+
+        </header>
+
+
+        <!-- DESTINATION -->
+        <section class="destination">
+
+            <h2>Porte de Clignancourt</h2>
+
+        </section>
+
+
+        <!-- PLAN DE LA LIGNE -->
+        <main class="plan-ligne">
+
+            <!-- Traits de la ligne -->
+            <div class="trait-pointille"></div>
+            <div class="trait-ligne"></div>
+
+
+            <!-- STATION CITE -->
+            <div class="station station-cite">
+
+                <p class="nom-ligne">Cité</p>
+
+                <div class="cercle station-active"></div>
+
+            </div>
+
+
+            <!-- STATION CHATELET -->
+            <div class="station station-chatelet">
+
+                <p class="nom-ligne">Châtelet</p>
+
+                <div class="cercle"></div>
+
+                <div class="trait-correspondance"></div>
+
+                <div class="correspondances">
+
+                    <!-- Correspondances RER -->
+                    <div class="lettres">
+                        <span class="metro metro-a">A</span>
+                        <span class="metro metro-b">B</span>
+                        <span class="metro metro-c">C</span>
+                    </div>
+
+                    <!-- Correspondances metro -->
+                    <div class="lignes">
+                        <span class="numero numero-1">1</span>
+                        <span class="numero numero-4">4</span>
+                        <span class="numero numero-7">7</span>
+                        <span class="numero numero-11">11</span>
+                        <span class="numero numero-14">14</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- STATION LES HALLES -->
+            <div class="station station-halles">
+
+                <p class="nom-ligne">Les Halles</p>
+
+                <div class="cercle"></div>
+
+                <div class="trait-correspondance"></div>
+
+                <div class="correspondances">
+
+                    <!-- Correspondances RER -->
+                    <div class="lettres">
+                        <span class="metro metro-a">A</span>
+                        <span class="metro metro-b">B</span>
+                        <span class="metro metro-c">C</span>
+                    </div>
+
+                    <!-- Correspondances metro -->
+                    <div class="lignes">
+                        <span class="numero numero-1">1</span>
+                        <span class="numero numero-4">4</span>
+                        <span class="numero numero-7">7</span>
+                        <span class="numero numero-11">11</span>
+                        <span class="numero numero-14">14</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script src="ecran3.js"></script>
+
+</body>
+</html>
