@@ -1,0 +1,53 @@
+@font-face{font-family:Parisine;src:url("../font/Parisine-Bold.otf");font-weight:bold}
+*{box-sizing:border-box;margin:0}
+body{--fond:#101116;--rose:#ad408e;font:bold 2vw Parisine,Arial,sans-serif;min-height:100dvh;display:flex;flex-direction:column;color:#101116}
+.page4{--fond:#1d4385}
+header,nav{display:flex;align-items:center;background:var(--fond)}
+header{height:16vh;gap:1.2vw;padding-left:3vw;background:linear-gradient(to right,white 77%,var(--fond) 77%)}
+.logo,.badge{display:grid;place-items:center;border-radius:100%;width:min(7vw,12vh);aspect-ratio:1;font-size:min(5vw,9vh)}
+.logo{color:#164b9b;border:.35vw solid}
+.badge{color:white;background:var(--rose)}
+h1{flex:1;min-width:0}
+select,button,a{font:inherit;color:inherit;background:transparent;border:none;cursor:pointer;text-decoration:none}
+select{width:98%;font-size:3.25vw;font-weight:bold}
+time{width:23vw;text-align:center;color:white;font-size:min(6vw,11vh)}
+nav{color:white;padding:2vh 3vw;justify-content:space-between}
+nav button{font-size:min(3.2vw,6vh)}
+nav a{border:2px solid;border-radius:3vw;padding:.5vw 1.4vw}
+main{flex:1;display:grid}
+#plan{display:flex;align-items:center;justify-content:center;text-align:center;padding:3vh 2vw}
+#plan a{width:32vw;align-self:stretch;display:grid;grid-template-rows:auto auto auto 1fr;align-content:center}
+small{color:#902975;min-height:1.4em}
+#plan h2{display:grid;place-items:center;min-height:2.5em;font-size:2.65vw;padding:0 1vw}
+i{display:block;position:relative;margin:3vh 0;background:var(--rose);height:1vw}
+i:after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:.45vw solid;border-radius:100%;background:white;width:2.4vw;height:2.4vw}
+#plan a:first-child i:after{background:var(--rose);border-color:#101116}
+#plan a:first-child i{margin-left:50%}
+#plan a:first-child i:after{left:0}
+#plan a:last-child i{margin-right:50%}
+#plan a:last-child i:after{left:100%}
+#plan a:only-child i{width:0}
+#plan a div{padding:2vh 1vw 0}
+.piste{display:inline-block;background:#163962;color:white;font-size:1.8vw;border-radius:2em;padding:.22em .55em;margin:.12em 0;white-space:nowrap}
+section{padding:2vh 3vw;display:grid;align-content:center;gap:1vh}
+section:first-child{background:var(--fond);color:white}
+#sorties{display:grid;grid-template-columns:1fr 1fr;gap:1.4vh 3vw;font-size:2.3vw}
+#liaisons{font-size:1.85vw}
+#liaisons .piste{font-size:1.52vw;background:#165853;border-radius:.3em}
+#liaisons b{margin-right:1vw}
+footer{background:var(--fond);color:white}
+#passages{display:grid;grid-template-columns:1fr 1fr}
+#passages button{padding:1.2vh 1vw;font-size:1.85vw;border-top:.5vh solid #bac8db}
+#passages button[aria-pressed=true]{border-color:#f299d8}
+strong{display:block;font-size:2.35vw;margin-top:.5vh}
+#trafic{padding:1vh 2vw;background:#e6eef7;color:#10294a;text-align:center;font-size:1.6vw}
+#trafic.alerte{background:#ffcf56;color:#171717}
+@media(max-aspect-ratio:1/1){
+  header{height:11vh}
+  nav a,small,#trafic,#liaisons,.piste,#liaisons .piste{font-size:3.1vw}
+  #plan{align-items:flex-start;padding-top:8vh}
+  #plan h2{font-size:3.6vw;min-height:4em;overflow-wrap:anywhere}
+  #sorties{grid-template-columns:1fr;font-size:4vw}
+  h2,strong{font-size:4.5vw}
+  #passages button{font-size:3.4vw}
+}

@@ -1,114 +1,28 @@
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RATP - Ligne 4</title>
-    <link rel="stylesheet" href="ecran3.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ligne 4 | Plan</title>
+  <link rel="stylesheet" href="affichage.css">
 </head>
-
-<body>
-    <!-- ECRAN PRINCIPAL -->
-
-    <div class="ecran">
-
-        <!-- EN-TETE -->
-
-        <header class="entete">
-
-            <!-- Identite de la station -->
-
-            <div class="identite">
-                <div class="logo-metro">M</div>
-                <div class="badge-ligne">4</div>
-                <h1 class="nom-station">
-                    Porte de Clignancourt
-                </h1>
-            </div>
-
-            <!-- Horloge -->
-
-            <div class="horloge" id="horloge">
-                17:15
-            </div>
-        </header>
-
-        <!-- DESTINATION -->
-
-        <section class="destination">
-            <h2>Porte de Clignancourt</h2>
-        </section>
-
-        <!-- PLAN DE LA LIGNE -->
-
-        <main class="plan-ligne">
-
-            <!-- Traits de la ligne -->
-
-            <div class="trait-pointille"></div>
-            <div class="trait-ligne"></div>
-
-            <!-- STATION CITE -->
-
-            <div class="station station-cite">
-                <p class="nom-ligne">Cité</p>
-                <div class="cercle"></div>
-            </div>
-
-            <!-- STATION CHATELET -->
-
-            <div class="station station-chatelet">
-                <p class="nom-ligne">Châtelet</p>
-                <div class="cercle station-active"></div>
-                <div class="trait-correspondance"></div>
-                <div class="correspondances">
-
-                    <!-- Correspondances RER -->
-
-                    <div class="lettres">
-                        <span class="metro metro-a">A</span>
-                        <span class="metro metro-b">B</span>
-                        <span class="metro metro-d">D</span>
-                    </div>
-
-                    <!-- Correspondances metro -->
-
-                    <div class="lignes">
-                        <span class="numero numero-1">1</span>
-                        <span class="numero numero-4">4</span>
-                        <span class="numero numero-7">7</span>
-                        <span class="numero numero-11">11</span>
-                        <span class="numero numero-14">14</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- STATION LES HALLES -->
-
-            <div class="station station-halles">
-                <p class="nom-ligne">Les Halles</p>
-                <div class="cercle"></div>
-                <div class="trait-correspondance"></div>
-                <div class="correspondances">
-
-                    <!-- Correspondances RER -->
-
-                    <div class="lettres">
-                        <span class="metro metro-a">A</span>
-                        <span class="metro metro-b">B</span>
-                        <span class="metro metro-d">D</span>
-                    </div>
-                </div>
-            </div>
-
-        </main>
-        <footer class="pied">
-            <span>Projet étudiant HETIC, non affilié à la RATP ni à Île-de-France Mobilités</span>
-        </footer>
-    </div>
-
-    <!-- JAVASCRIPT -->
-    <script src="ecran3.js"></script>
+<body class="page3">
+  <header>
+    <b class="logo">M</b><b class="badge">4</b>
+    <h1><select id="station" aria-label="Changer de station"></select></h1>
+    <time id="heure"></time>
+  </header>
+  <nav>
+    <button id="sens" title="Inverser le sens"></button>
+    <a id="autre">Sorties ↗</a>
+  </nav>
+  <main id="plan"></main>
+  <footer>
+    <div id="passages"></div>
+    <div id="trafic" role="status">Recherche du trafic…</div>
+  </footer>
+  <script src="stations.js"></script>
+  <script src="commun.js"></script>
+  <script src="ecran3.js"></script>
 </body>
 </html>
