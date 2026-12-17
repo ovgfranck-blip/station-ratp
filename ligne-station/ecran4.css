@@ -456,3 +456,21 @@ body {
         font-size: 42px;
     }
 }
+
+/* =========================================
+
+   8. PIED DE PAGE, MENTION HETIC
+
+========================================= */
+
+
+.pied {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+    background-color: white;
+    color: #555555;
+    font-size: clamp(12px, 1.6vw, 20px);
+    text-align: center;
+}
