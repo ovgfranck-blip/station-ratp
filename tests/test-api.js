@@ -1,4 +1,4 @@
-import handler from "./api/passages.js";
+import handler from "../api/passages.js";
 
 for (const direction of ["A", "B"]) {
     const req = { query: { station: process.argv[2] ?? "vavin", direction } };

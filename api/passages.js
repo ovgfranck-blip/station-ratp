@@ -18,9 +18,10 @@ export default async function handler(req, res) {
 
   try {
     const donnees = await getPassagesStation(station, sens);
-    res.setHeader("Cache-Control", "s-maxage=15, stale-while-revalidate=30");
+        res.setHeader("Cache-Control", "s-maxage=60, stale-while-revalidate=120");
     return res.status(200).json(donnees);
   } catch (err) {
+    console.error(err);
     return res.status(502).json({ error: "Données indisponibles" });
   }
 }
