@@ -1,97 +1,37 @@
-
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Écran 4 - Informations station</title>
-
-    <link rel="stylesheet" href="ecran4.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Écran 4 - Informations station</title>
+<link rel="stylesheet" href="ecran4.css">
 </head>
 
 <body>
+<header class="partie-haute">
+<div class="entete">
+<div class="identite">
+<div class="logo-metro">M</div>
+<div class="badge-ligne">4</div>
+<h1 id="station-nom">Châtelet</h1>
+</div>
 
-    <!-- PARTIE BLEUE : EN-TETE ET SORTIES -->
-    <header class="partie-haute">
+<div class="horloge" id="horloge">17:15</div>
+</div>
 
-        <!-- Identité de la station et horloge -->
-        <div class="entete">
+<section class="zone-sorties">
+<div class="titre-sortie"><h2>Sortie</h2><span class="fleche">➜</span></div>
+<div class="liste-sorties" id="liste-sorties"></div>
+</section>
+</header>
 
-            <div class="identite">
-
-                <div class="logo-metro">M</div>
-
-                <div class="badge-ligne">4</div>
-
-                <h1>Bagneux Lucie Aubrac</h1>
-
-            </div>
-
-            <div class="horloge" id="horloge">17:15</div>
-
-        </div>
-
-
-        <!-- Informations sur les sorties -->
-        <section class="zone-sorties">
-
-            <div class="titre-sortie">
-                <h2>Sortie</h2>
-                <span class="fleche">➜</span>
-            </div>
-
-            <div class="liste-sorties">
-
-                <div class="sortie">
-                    <span class="numero-sortie">1</span>
-                    <p>Place Sainte-Opportune</p>
-                </div>
-
-                <div class="sortie">
-                    <span class="numero-sortie">3</span>
-                    <p>Rue Saint-Denis</p>
-                </div>
-
-                <div class="sortie">
-                    <span class="numero-sortie">2</span>
-                    <p>Rue de Rivoli</p>
-                </div>
-
-                <div class="sortie">
-                    <span class="numero-sortie">4</span>
-                    <p>Rue de Rivoli</p>
-                </div>
-
-            </div>
-
-        </section>
-
-    </header>
-
-
-    <!-- PARTIE BLANCHE : CORRESPONDANCES BUS -->
-    <main class="zone-bus">
-
-        <h2>Correspondances Bus</h2>
-
-        <div class="liste-bus">
-
-            <div class="bus bus-21">21</div>
-            <div class="bus bus-38">38</div>
-            <div class="bus bus-47">47</div>
-            <div class="bus bus-58">58</div>
-            <div class="bus bus-70">70</div>
-            <div class="bus bus-96">96</div>
-
-        </div>
-
-    </main>
-
-
-    <!-- Fichier JavaScript -->
-    <script src="ecran4.js"></script>
+<main class="zone-bus">
+<h2>Correspondances Bus</h2>
+<div class="liste-bus" id="liste-bus"></div>
+</main>
+<footer class="pied"><span>Projet étudiant HETIC, non affilié à la RATP ni à Île-de-France Mobilités</span></footer>
+<script src="ecran4.js"></script>
 
 </body>
+
 </html>
