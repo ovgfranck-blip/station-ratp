@@ -1,28 +1,97 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="fr">
+
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ligne 4 | Sorties</title>
-  <link rel="stylesheet" href="affichage.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Écran 4 - Informations station</title>
+
+    <link rel="stylesheet" href="ecran4.css">
 </head>
-<body class="page4">
-  <header>
-    <b class="logo">M</b><b class="badge">4</b>
-    <h1><select id="station" aria-label="Changer de station"></select></h1>
-    <time id="heure"></time>
-  </header>
-  <nav>
-    <button id="sens" title="Inverser le sens"></button>
-    <a id="autre">Plan ↗</a>
-  </nav>
-  <main><section><h2 id="titre">Sorties</h2><div id="sorties"></div></section><section id="liaisons"></section></main>
-  <footer>
-    <div id="passages"></div>
-    <div id="trafic" role="status">Recherche du trafic…</div>
-  </footer>
-  <script src="stations.js"></script>
-  <script src="commun.js"></script>
-  <script src="ecran4.js"></script>
+
+<body>
+
+    <!-- PARTIE BLEUE : EN-TETE ET SORTIES -->
+    <header class="partie-haute">
+
+        <!-- Identité de la station et horloge -->
+        <div class="entete">
+
+            <div class="identite">
+
+                <div class="logo-metro">M</div>
+
+                <div class="badge-ligne">4</div>
+
+                <h1>Bagneux Lucie Aubrac</h1>
+
+            </div>
+
+            <div class="horloge" id="horloge">17:15</div>
+
+        </div>
+
+
+        <!-- Informations sur les sorties -->
+        <section class="zone-sorties">
+
+            <div class="titre-sortie">
+                <h2>Sortie</h2>
+                <span class="fleche">➜</span>
+            </div>
+
+            <div class="liste-sorties">
+
+                <div class="sortie">
+                    <span class="numero-sortie">1</span>
+                    <p>Place Sainte-Opportune</p>
+                </div>
+
+                <div class="sortie">
+                    <span class="numero-sortie">3</span>
+                    <p>Rue Saint-Denis</p>
+                </div>
+
+                <div class="sortie">
+                    <span class="numero-sortie">2</span>
+                    <p>Rue de Rivoli</p>
+                </div>
+
+                <div class="sortie">
+                    <span class="numero-sortie">4</span>
+                    <p>Rue de Rivoli</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </header>
+
+
+    <!-- PARTIE BLANCHE : CORRESPONDANCES BUS -->
+    <main class="zone-bus">
+
+        <h2>Correspondances Bus</h2>
+
+        <div class="liste-bus">
+
+            <div class="bus bus-21">21</div>
+            <div class="bus bus-38">38</div>
+            <div class="bus bus-47">47</div>
+            <div class="bus bus-58">58</div>
+            <div class="bus bus-70">70</div>
+            <div class="bus bus-96">96</div>
+
+        </div>
+
+    </main>
+
+
+    <!-- Fichier JavaScript -->
+    <script src="ecran4.js"></script>
+
 </body>
 </html>
