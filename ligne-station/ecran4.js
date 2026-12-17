@@ -1,26 +1,19 @@
+if (station) {
+  let debut = 0;
+  function afficherSorties() {
+    const total = Math.ceil(station.sorties.length / 4);
+    parId("titre").textContent = "Sorties" + (total > 1 ? "  " + (1 + debut / 4) + "/" + total : "");
+    parId("sorties").innerHTML = station.sorties.slice(debut, debut + 4)
+      .map(s => "<p>" + s + "</p>").join("");
+    debut = (debut + 4) % (total * 4);
+  }
+  afficherSorties();
+  if (station.sorties.length > 4) setInterval(afficherSorties, 7000);
 
-/* =====================================
-   HORLOGE DE L'ECRAN 4
-===================================== */
-
-// Cette fonction récupère l'heure actuelle
-function actualiserHorloge() {
-
-    const maintenant = new Date();
-
-    // On récupère les heures
-    const heures = String(maintenant.getHours()).padStart(2, "0");
-
-    // On récupère les minutes
-    const minutes = String(maintenant.getMinutes()).padStart(2, "0");
-
-    // On affiche l'heure dans la page HTML
-    document.getElementById("horloge").textContent =
-        heures + ":" + minutes;
+  function groupe(titre, lignes) {
+    if (lignes.length) parId("liaisons").innerHTML += "<div><b>" + titre + "</b> " + pastilles(lignes) + "</div>";
+  }
+  groupe("Correspondances", station.rail);
+  groupe("Bus", station.bus.filter(l => !l.startsWith("N")));
+  groupe("Noctilien", station.bus.filter(l => l.startsWith("N")));
 }
-
-// On affiche l'heure dès l'ouverture de la page
-actualiserHorloge();
-
-// On actualise l'heure toutes les secondes
-setInterval(actualiserHorloge, 1000);
