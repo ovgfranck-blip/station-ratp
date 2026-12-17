@@ -1,3 +1,14 @@
+@font-face {
+  font-family: "Parisine";
+  src: url("../font/Parisine-Regular.otf");
+}
+
+@font-face {
+  font-family: "Parisine";
+  src: url("../font/Parisine-Bold.otf");
+  font-weight: bold;
+}
+
 body { margin: 0; font-family: "Source Sans 3", Arial, sans-serif; }
 
 .ecran {
