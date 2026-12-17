@@ -6,28 +6,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Écran quai — prochains passages</title>
   <link rel="stylesheet" href="style.css">
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&display=swap" rel="stylesheet">
-</head>
-
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&display=swap" rel="stylesheet">
+</head
+>
 <body>
 <main class="ecran">
   <header class="entete">
+    <div class="logo-metro">M</div>
     <div class="ligne-badge" id="ligne-badge">4</div>
-    <div class="entete-texte">
-      <h1 id="station-nom">Station</h1>
-      <p class="direction">Direction <span id="direction-nom">…</span></p>
-    </div>
+    <h1 id="station-nom">Station</h1>
     <div class="horloge" id="horloge">--:--</div>
   </header>
+
+  <p class="direction"><span id="direction-nom">Direction …</span></p>
   <div class="perturbation" id="perturbation" hidden></div>
   <section class="passages" id="passages" aria-live="polite">
-    <p class="etat">Chargement des prochains passages…</p>
+    <div class="attente" id="attente-1">–</div>
+    <div class="separateur"></div>
+    <div class="attente" id="attente-2">–</div>
   </section>
+
   <footer class="pied">
     <span id="maj">Mise à jour : —</span>
     <span>Projet étudiant HETIC, non affilié à la RATP ni à Île-de-France Mobilités</span>
   </footer>
 </main>
+
 <script src="app.js"></script>
 </body>
 </html>

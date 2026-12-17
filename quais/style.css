@@ -4,8 +4,7 @@ body { margin: 0; font-family: "Source Sans 3", Arial, sans-serif; }
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  padding: 24px;
-  gap: 20px;
+  padding: 24px 40px;
   box-sizing: border-box;
 }
 
@@ -13,12 +12,25 @@ body { margin: 0; font-family: "Source Sans 3", Arial, sans-serif; }
   display: flex;
   align-items: center;
   gap: 20px;
-  border-bottom: 6px solid #a0006e;
+  border-bottom: 6px solid black;
   padding-bottom: 16px;
 }
 
+.logo-metro {
+  color: #003da5;
+  border: 6px solid #003da5;
+  font-size: 48px;
+  font-weight: bold;
+  width: 76px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
 .ligne-badge {
-  background: #a0006e;
+  background: #bb4d98;
   color: white;
   font-size: 48px;
   font-weight: bold;
@@ -30,31 +42,47 @@ body { margin: 0; font-family: "Source Sans 3", Arial, sans-serif; }
   border-radius: 50%;
 }
 
-.entete-texte { flex: 1; }
-.entete h1 { margin: 0; font-size: 44px; }
-.direction { margin: 0; font-size: 28px; }
-.horloge { font-size: 40px; font-weight: bold; }
+.entete h1 { margin: 0; font-size: 64px; flex: 1; }
+.horloge { font-size: 64px; font-weight: bold; }
+
+.direction {
+  margin: 0;
+  font-size: 96px;
+  font-weight: bold;
+  border-bottom: 6px solid black;
+  padding: 16px 0;
+  white-space: nowrap;
+}
 
 .perturbation {
   background: #b3261e;
   color: white;
-  font-size: 24px;
+  font-size: 28px;
   font-weight: bold;
   padding: 14px 18px;
-  border-radius: 8px;
+  margin-top: 16px;
 }
 
-.passages { flex: 1; display: flex; flex-direction: column; justify-content: center; }
-
-.passage {
+.passages {
+  flex: 1;
   display: flex;
-  justify-content: space-between;
-  padding: 18px 0;
-  border-bottom: 2px solid #ddd;
+  align-items: center;
+  justify-content: center;
 }
 
-.destination { font-size: 38px; }
-.attente { font-size: 48px; font-weight: bold; }
-.etat { font-size: 30px; text-align: center; }
+.attente {
+  flex: 1;
+  text-align: center;
+  font-size: 320px;
+  font-weight: bold;
+  line-height: 1;
+}
 
-.pied { display: flex; justify-content: space-between; font-size: 15px; color: #07550b; }
+.separateur {
+  width: 6px;
+  align-self: stretch;
+  background: black;
+  margin: 40px 0;
+}
+
+.pied { display: flex; justify-content: space-between; font-size: 15px; color: #555; }

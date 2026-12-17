@@ -1,6 +1,5 @@
 const API_URL = "/api/passages";
 const RAFRAICHISSEMENT_MS = 30_000;
-const PASSAGES_AFFICHES = 3;
 
 const parametres = new URLSearchParams(window.location.search);
 const stationId = parametres.get("station");
@@ -9,7 +8,8 @@ const direction = parametres.get("direction") || "A";
 const elLigne = document.getElementById("ligne-badge");
 const elStation = document.getElementById("station-nom");
 const elDirection = document.getElementById("direction-nom");
-const elPassages = document.getElementById("passages");
+const elAttente1 = document.getElementById("attente-1");
+const elAttente2 = document.getElementById("attente-2");
 const elPerturbation = document.getElementById("perturbation");
 const elMaj = document.getElementById("maj");
 const elHorloge = document.getElementById("horloge");
@@ -18,13 +18,12 @@ let dernieresDonnees = null;
 
 function texteAttente(heureISO) {
   const minutes = Math.ceil((new Date(heureISO) - Date.now()) / 60_000);
-  if (minutes <= 0) return "à l'approche";
-  if (minutes === 1) return "1 min";
-  return minutes + " min";
+  if (minutes <= 0) return "0";
+  return String(minutes);
 }
 
 function afficher(donnees) {
-  elLigne.textContent = donnees.ligne || "–";
+  elLigne.textContent = donnees.ligne || "4";
   elStation.textContent = donnees.station || "Station";
   elDirection.textContent = donnees.direction || "…";
 
@@ -35,35 +34,14 @@ function afficher(donnees) {
     elPerturbation.hidden = true;
   }
 
-  const passages = (donnees.passages || []).slice(0, PASSAGES_AFFICHES);
-  if (passages.length === 0) {
-    elPassages.innerHTML = '<p class="etat">Aucun passage annoncé pour le moment.</p>';
-    return;
-  }
-
-  elPassages.replaceChildren(
-    ...passages.map((passage) => {
-      const ligne = document.createElement("div");
-      ligne.className = "passage";
-
-      const destination = document.createElement("span");
-      destination.className = "destination";
-      destination.textContent = passage.destination;
-
-      const attente = document.createElement("span");
-      attente.className = "attente";
-      attente.textContent = texteAttente(passage.heure);
-
-      ligne.append(destination, attente);
-      return ligne;
-    })
-  );
+  const passages = donnees.passages || [];
+  elAttente1.textContent = passages[0] ? texteAttente(passages[0].heure) : "–";
+  elAttente2.textContent = passages[1] ? texteAttente(passages[1].heure) : "–";
 }
 
 async function chargerPassages() {
   if (!stationId) {
-    elPassages.innerHTML =
-      '<p class="etat">Station manquante dans l\'URL (?station=…&direction=A).</p>';
+    elDirection.textContent = "Station manquante dans l'URL";
     return;
   }
 
@@ -82,8 +60,7 @@ async function chargerPassages() {
       afficher(dernieresDonnees);
       elMaj.textContent = "Données peut-être périmées — nouvel essai en cours…";
     } else {
-      elPassages.innerHTML =
-        '<p class="etat">Information voyageur momentanément indisponible.</p>';
+      elDirection.textContent = "Information voyageur indisponible";
     }
   }
 }
