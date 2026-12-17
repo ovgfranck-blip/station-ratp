@@ -9,23 +9,29 @@
   font-weight: bold;
 }
 
-body { margin: 0; font-family: "Source Sans 3", Arial, sans-serif; }
+body { margin: 0; font-family: "Parisine", Arial, sans-serif; background: #000000; }
 
 .ecran {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  padding: 24px 40px;
+  padding: 0 0 24px;
   box-sizing: border-box;
 }
+
+.haut { display: flex; align-items: center; gap: 24px; padding-right: 24px; }
 
 .entete {
   display: flex;
   align-items: center;
   gap: 20px;
-  border-bottom: 6px solid black;
-  padding-bottom: 16px;
+  background: #ffffff;
+  border-bottom-right-radius: 60px;
+  padding: 16px 24px;
+  flex: 1;
+
 }
+
 
 .logo-metro {
   color: #003da5;
@@ -38,6 +44,7 @@ body { margin: 0; font-family: "Source Sans 3", Arial, sans-serif; }
   align-items: center;
   justify-content: center;
   border-radius: 50%;
+  flex-shrink: 0;
 }
 
 .ligne-badge {
@@ -51,27 +58,29 @@ body { margin: 0; font-family: "Source Sans 3", Arial, sans-serif; }
   align-items: center;
   justify-content: center;
   border-radius: 50%;
+  flex-shrink: 0;
 }
-
-.entete h1 { margin: 0; font-size: 64px; flex: 1; }
-.horloge { font-size: 64px; font-weight: bold; }
 
 .direction {
   margin: 0;
-  font-size: 96px;
+  font-size: 56px;
   font-weight: bold;
-  border-bottom: 6px solid black;
-  padding: 16px 0;
+  color: #0840a2;
+  flex: 1;
   white-space: nowrap;
 }
 
+.horloge { font-size: 56px; font-weight: bold; color: #ffcd2a; }
+#station-nom { display: none; }
+
+
 .perturbation {
-  background: #b3261e;
-  color: white;
+  background: #ffffff;
+  color: #000000;
   font-size: 28px;
   font-weight: bold;
   padding: 14px 18px;
-  margin-top: 16px;
+  margin-bottom: 16px;
 }
 
 .passages {
@@ -87,13 +96,16 @@ body { margin: 0; font-family: "Source Sans 3", Arial, sans-serif; }
   font-size: 320px;
   font-weight: bold;
   line-height: 1;
+  color: #ffcd2a;
 }
+
 
 .separateur {
   width: 6px;
   align-self: stretch;
-  background: black;
+  background: #ffffff;
   margin: 40px 0;
 }
 
-.pied { display: flex; justify-content: space-between; font-size: 15px; color: #07550b; }
+
+.pied { display: flex; justify-content: space-between; font-size: 15px; color: #ffffff; padding: 0 24px;}
