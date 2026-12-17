@@ -1,0 +1,37 @@
+Maintenant : 2026-12-17T05:41:15.379Z
+
+=== perturbation
+statut : active | cause : perturbation | catégorie : Incidents
+gravité : bloquante NO_SERVICE priorité 0
+périodes : [{"begin":"20261217T063453","end":"20261218T043000"}]
+tags : [ 'Actualité' ]
+message [titre / title] : Métro 4 : Panne électrique - Trafic interrompu
+message [moteur / web] : <p>Le trafic est interrompu entre Réaumur - Sébastopol et Odéon et très perturbé sur le reste de la ligne en raison d'une panne électrique entre Châtelet et Cité. <br>Reprise estimée : 07:30.<br>Veuil
+message [notification / notification] : Métro 4 : Panne électrique - Trafic interrompu
+message [cbiv / pids] : Trafic interrompu
+objet : line - RATP Métro 4
+objet : line - RATP Métro 4
+
+=== perturbation
+statut : active | cause : travaux | catégorie : Incidents
+gravité : bloquante NO_SERVICE priorité 0
+périodes : [{"begin":"20261011T180059","end":"20261220T043000"}]
+tags : [ 'Actualité' ]
+message [notification / notification] : Métro 4 : Travaux de rénovation - Arrêt non desservi
+message [moteur / web] : <p>Jusqu'au 19 décembre inclus, l'arrêt n'est pas desservi à Saint-Michel en raison de travaux de rénovation</p>
+message [cbiv / pids] : Arrêt non desservi
+message [titre / title] : Métro 4 : Travaux de rénovation - Arrêt non desservi
+objet : stop_point - Saint-Michel (Paris)
+objet : stop_point - Saint-Michel (Paris)
+
+=== perturbation
+statut : past | cause : perturbation | catégorie : Incidents
+gravité : bloquante NO_SERVICE priorité 0
+périodes : [{"begin":"20261217T062932","end":"20261217T063032"}]
+tags : [ 'Actualité' ]
+message [titre / title] : Métro 4 : Panne électrique - Trafic interrompu
+message [moteur / web] : <p>Trafic interrompu entre Montparnasse-B. et Réaumur-Sébasto. et très perturbé sur le reste de la ligne en raison d'une panne électrique entre Châtelet et Cité. <br>Reprise estimée : 07:30.<br>Veuill
+message [notification / notification] : Métro 4 : Panne électrique - Trafic interrompu
+message [cbiv / pids] : Trafic interrompu
+objet : line - RATP Métro 4
+objet : line - RATP Métro 4

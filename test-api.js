@@ -1,7 +1,7 @@
 import handler from "./api/passages.js";
 
 for (const direction of ["A", "B"]) {
-  const req = { query: { station: "vavin", direction } };
+    const req = { query: { station: process.argv[2] ?? "vavin", direction } };
   const res = {
     status(code) { this.code = code; return this; },
     setHeader() {},
